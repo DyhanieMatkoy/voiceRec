@@ -12,22 +12,30 @@ from scipy.io import wavfile
 import keyboard  # Для глобальных горячих клавиш
 import os
 import threading
-try:
-    import whisper
-    WHISPER_AVAILABLE = True
-except ImportError:
-    WHISPER_AVAILABLE = False
+# Whisper и faster-whisper — тяжёлые модули (~7 с импорт).
+# Грузятся лениво при первом обращении к транскрипции, чтобы окно диктофона
+# открывалось мгновенно.
+_whisper_module = None
+_whisper_checked = False
 
-try:
-    from live_transcribe import LiveTranscribeWindow, FASTER_WHISPER_AVAILABLE
-except ImportError:
-    LiveTranscribeWindow = None
-    FASTER_WHISPER_AVAILABLE = False
+
+def get_whisper():
+    """Ленивый импорт openai-whisper. Возвращает модуль или None."""
+    global _whisper_module, _whisper_checked
+    if not _whisper_checked:
+        _whisper_checked = True
+        try:
+            import whisper as _w
+            _whisper_module = _w
+        except ImportError:
+            _whisper_module = None
+    return _whisper_module
+
 
 class TranscriptionThread(QThread):
     finished = pyqtSignal(str, str)
     error = pyqtSignal(str)
-    
+
     def __init__(self, filepath, model_name="base", language="ru", temperature=0.2, beam_size=5, initial_prompt="", translate=False):
         super().__init__()
         self.filepath = filepath
@@ -37,13 +45,14 @@ class TranscriptionThread(QThread):
         self.beam_size = int(beam_size)
         self.initial_prompt = initial_prompt or ""
         self.translate = bool(translate)
-        
+
     def run(self):
         try:
-            if not WHISPER_AVAILABLE:
+            whisper_module = get_whisper()
+            if whisper_module is None:
                 self.error.emit("Whisper не установлен. Установите: pip install openai-whisper")
                 return
-            model = whisper.load_model(self.model_name)
+            model = whisper_module.load_model(self.model_name)
             kwargs = {}
             if self.language and self.language != "auto":
                 kwargs["language"] = self.language
@@ -213,11 +222,11 @@ class DictaphoneApp(QWidget):
         transcription_group.setLayout(transcription_layout)
         main_layout.addWidget(transcription_group)
         
-        # Warning for Whisper
-        if not WHISPER_AVAILABLE:
-            warning_label = QLabel("⚠️ Для транскрипции установите: pip install openai-whisper")
-            warning_label.setStyleSheet("color: orange; font-weight: bold;")
-            main_layout.addWidget(warning_label)
+        # Warning for Whisper (скрыт изначально, проверяется отложенно)
+        self.whisper_warning_label = QLabel("⚠️ Для транскрипции установите: pip install openai-whisper")
+        self.whisper_warning_label.setStyleSheet("color: orange; font-weight: bold;")
+        self.whisper_warning_label.setVisible(False)
+        main_layout.addWidget(self.whisper_warning_label)
         
         self.setLayout(main_layout)
         
@@ -230,6 +239,13 @@ class DictaphoneApp(QWidget):
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.update_status)
         self.timer.start(500)
+
+        # Проверка доступности Whisper отложена, чтобы не тормозить старт
+        QTimer.singleShot(100, self._check_whisper_availability)
+
+    def _check_whisper_availability(self):
+        if get_whisper() is None:
+            self.whisper_warning_label.setVisible(True)
     
     def setup_hotkeys(self):
         # Глобальные горячие клавиши
@@ -365,13 +381,11 @@ class DictaphoneApp(QWidget):
         self.sample_rate = int(value)
 
     def open_live_transcribe(self):
+        try:
+            from live_transcribe import LiveTranscribeWindow
+        except ImportError:
+            LiveTranscribeWindow = None
         if LiveTranscribeWindow is None:
-            QMessageBox.warning(
-                self, "Ошибка",
-                "Модуль live_transcribe недоступен. Установите: pip install faster-whisper"
-            )
-            return
-        if not FASTER_WHISPER_AVAILABLE:
             QMessageBox.warning(
                 self, "Ошибка",
                 "faster-whisper не установлен. Установите: pip install faster-whisper"
@@ -392,7 +406,7 @@ class DictaphoneApp(QWidget):
         self.live_window.activateWindow()
 
     def transcribe_recording(self):
-        if not WHISPER_AVAILABLE:
+        if get_whisper() is None:
             QMessageBox.warning(self, "Ошибка", "Whisper не установлен. Установите: pip install openai-whisper")
             return
         

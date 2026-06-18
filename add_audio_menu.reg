@@ -1,0 +1,98 @@
+Windows Registry Editor Version 5.00
+
+; ===== .m4a → Convert to mp3 =====
+[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.m4a\shell\ConvertToMP3]
+@="Convert to mp3"
+"Icon"="imageres.dll,-102"
+
+[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.m4a\shell\ConvertToMP3\command]
+@="\"E:\\pyLearn\\voiceRec\\m4a_to_mp3.cmd\" \"%1\""
+
+
+; ===== .wav → Convert to mp3 =====
+[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.wav\shell\ConvertToMP3]
+@="Convert to mp3"
+"Icon"="imageres.dll,-102"
+
+[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.wav\shell\ConvertToMP3\command]
+@="\"E:\\pyLearn\\voiceRec\\wav_to_mp3.cmd\" \"%1\""
+
+
+; ===== .wav → Transcribe (распознать текст) =====
+[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.wav\shell\TranscribeWav]
+@="Transcribe (распознать текст)"
+"Icon"="imageres.dll,-5376"
+
+[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.wav\shell\TranscribeWav\command]
+@="\"E:\\pyLearn\\voiceRec\\wav_transcribe.cmd\" \"%1\""
+
+
+; ===== .m4a → Transcribe (распознать текст) =====
+[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.m4a\shell\TranscribeM4a]
+@="Transcribe (распознать текст)"
+"Icon"="imageres.dll,-5376"
+
+[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.m4a\shell\TranscribeM4a\command]
+@="\"E:\\pyLearn\\voiceRec\\m4a_transcribe.cmd\" \"%1\""
+
+
+; ===== .mp3 → Transcribe (распознать текст) =====
+[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.mp3\shell\TranscribeMp3]
+@="Transcribe (распознать текст)"
+"Icon"="imageres.dll,-5376"
+
+[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.mp3\shell\TranscribeMp3\command]
+@="\"E:\\pyLearn\\voiceRec\\mp3_transcribe.cmd\" \"%1\""
+
+
+; ===== .ogg → Transcribe (распознать текст) =====
+[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.ogg\shell\TranscribeOgg]
+@="Transcribe (распознать текст)"
+"Icon"="imageres.dll,-5376"
+
+[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.ogg\shell\TranscribeOgg\command]
+@="\"E:\\pyLearn\\voiceRec\\ogg_transcribe.cmd\" \"%1\""
+
+
+; ===== Video → Transcribe (распознать текст) =====
+[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.mp4\shell\TranscribeVideo]
+@="Transcribe (распознать текст)"
+"Icon"="imageres.dll,-5376"
+
+[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.mp4\shell\TranscribeVideo\command]
+@="\"E:\\pyLearn\\voiceRec\\video_transcribe.cmd\" \"%1\""
+
+[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.mov\shell\TranscribeVideo]
+@="Transcribe (распознать текст)"
+"Icon"="imageres.dll,-5376"
+
+[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.mov\shell\TranscribeVideo\command]
+@="\"E:\\pyLearn\\voiceRec\\video_transcribe.cmd\" \"%1\""
+
+[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.m4v\shell\TranscribeVideo]
+@="Transcribe (распознать текст)"
+"Icon"="imageres.dll,-5376"
+
+[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.m4v\shell\TranscribeVideo\command]
+@="\"E:\\pyLearn\\voiceRec\\video_transcribe.cmd\" \"%1\""
+
+[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.mkv\shell\TranscribeVideo]
+@="Transcribe (распознать текст)"
+"Icon"="imageres.dll,-5376"
+
+[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.mkv\shell\TranscribeVideo\command]
+@="\"E:\\pyLearn\\voiceRec\\video_transcribe.cmd\" \"%1\""
+
+[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.webm\shell\TranscribeVideo]
+@="Transcribe (распознать текст)"
+"Icon"="imageres.dll,-5376"
+
+[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.webm\shell\TranscribeVideo\command]
+@="\"E:\\pyLearn\\voiceRec\\video_transcribe.cmd\" \"%1\""
+
+[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.avi\shell\TranscribeVideo]
+@="Transcribe (распознать текст)"
+"Icon"="imageres.dll,-5376"
+
+[HKEY_CURRENT_USER\Software\Classes\SystemFileAssociations\.avi\shell\TranscribeVideo\command]
+@="\"E:\\pyLearn\\voiceRec\\video_transcribe.cmd\" \"%1\""

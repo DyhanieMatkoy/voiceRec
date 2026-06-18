@@ -1,0 +1,8 @@
+PyQt5>=5.15.0
+sounddevice>=0.4.0
+numpy>=1.21.0
+scipy>=1.7.0
+keyboard>=0.13.0
+pywin32>=227
+openai-whisper>=20230314
+faster-whisper>=1.0.3

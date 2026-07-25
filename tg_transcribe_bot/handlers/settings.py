@@ -11,6 +11,7 @@ router = Router()
 
 MODEL_OPTIONS = ["tiny", "base", "small", "medium", "large"]
 LANGUAGE_OPTIONS = ["auto", "ru", "en", "uk", "de", "fr", "es", "it", "zh", "ja"]
+BACKEND_OPTIONS = ["whisper", "google"]
 MIN_TEMPERATURE = 0.0
 MAX_TEMPERATURE = 1.0
 MIN_BEAM_SIZE = 1
@@ -30,8 +31,10 @@ def _cycle(options: list[str], current: str, step: int) -> str:
 
 def _render_settings_text(settings: TranscriptionSettings) -> str:
     prompt = settings.initial_prompt.strip() or "не задан"
+    backend_label = "Google Speech" if settings.backend == "google" else "Whisper (локальный)"
     return (
         "⚙️ <b>Настройки транскрибации</b>\n\n"
+        f"Движок: <b>{backend_label}</b>\n"
         f"Модель: <b>{settings.model_name}</b>\n"
         f"Язык: <b>{settings.language}</b>\n"
         f"Температура: <b>{settings.temperature:.1f}</b>\n"
@@ -45,6 +48,10 @@ def _render_settings_text(settings: TranscriptionSettings) -> str:
 
 def _settings_keyboard() -> InlineKeyboardBuilder:
     kb = InlineKeyboardBuilder()
+    kb.row(
+        InlineKeyboardButton(text="Whisper ◀", callback_data="st:backend:-1"),
+        InlineKeyboardButton(text="Google ▶", callback_data="st:backend:1"),
+    )
     kb.row(
         InlineKeyboardButton(text="Модель ◀", callback_data="st:model:-1"),
         InlineKeyboardButton(text="Модель ▶", callback_data="st:model:1"),
@@ -122,7 +129,9 @@ async def handle_settings_callback(callback: CallbackQuery, state: FSMContext) -
     else:
         _, action, step = data.split(":")
         delta = int(step)
-        if action == "model":
+        if action == "backend":
+            settings.backend = _cycle(BACKEND_OPTIONS, settings.backend, delta)
+        elif action == "model":
             settings.model_name = _cycle(MODEL_OPTIONS, settings.model_name, delta)
         elif action == "lang":
             settings.language = _cycle(LANGUAGE_OPTIONS, settings.language, delta)

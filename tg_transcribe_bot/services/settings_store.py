@@ -4,6 +4,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 from config.config import (
+    DEFAULT_BACKEND,
     DEFAULT_BEAM_SIZE,
     DEFAULT_FALLBACK_MODE,
     DEFAULT_INITIAL_PROMPT,
@@ -17,6 +18,7 @@ from config.config import (
 
 @dataclass
 class TranscriptionSettings:
+    backend: str = DEFAULT_BACKEND
     model_name: str = DEFAULT_MODEL
     language: str = DEFAULT_LANGUAGE
     temperature: float = DEFAULT_TEMPERATURE
@@ -55,6 +57,7 @@ class SettingsStore:
         if not row:
             return TranscriptionSettings()
         return TranscriptionSettings(
+            backend=row.get("backend", DEFAULT_BACKEND),
             model_name=row.get("model_name", DEFAULT_MODEL),
             language=row.get("language", DEFAULT_LANGUAGE),
             temperature=float(row.get("temperature", DEFAULT_TEMPERATURE)),
